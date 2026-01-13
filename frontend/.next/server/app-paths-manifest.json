@@ -1,0 +1,8 @@
+{
+  "/page": "app/page.js",
+  "/settings/page": "app/settings/page.js",
+  "/templates/page": "app/templates/page.js",
+  "/messages/page": "app/messages/page.js",
+  "/guarantors/page": "app/guarantors/page.js",
+  "/clients/page": "app/clients/page.js"
+}

@@ -1,0 +1,28 @@
+# Serviço systemd para NEXUS BOTCHAT Backend
+# Copiar para: /etc/systemd/system/nexus-backend.service
+# Comandos:
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable nexus-backend
+#   sudo systemctl start nexus-backend
+#   sudo systemctl status nexus-backend
+
+[Unit]
+Description=NEXUS BOTCHAT Backend API
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/var/www/nexus-botchat/backend
+Environment=NODE_ENV=production
+Environment=PORT=3001
+ExecStart=/usr/bin/node src/server.js
+Restart=always
+RestartSec=10
+StandardOutput=syslog
+StandardError=syslog
+SyslogIdentifier=nexus-backend
+
+[Install]
+WantedBy=multi-user.target
+
